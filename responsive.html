@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab Exam Page: Positioning & Responsive Layout</title>
+  <style>
+    /* Reset / basic styles */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.5;
+    }
+
+    /* Header + nav (fixed) */
+    header {
+      position: fixed; /* fixed to viewport */
+      top: 0;
+      left: 0;
+      width: 100%;
+      background-color: #333;
+      color: white;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+      z-index: 1000; /* to stay above content */
+    }
+    header nav {
+      margin-left: auto;
+    }
+    header nav ul {
+      list-style: none;
+      display: flex;
+    }
+    header nav ul li {
+      margin-left: 20px;
+    }
+    header nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 1rem;
+    }
+    header nav ul li a:hover {
+      text-decoration: underline;
+    }
+
+    /* Main content area */
+    .container {
+      margin-top: 80px; /* give space for fixed header */
+      padding: 20px;
+    }
+
+    /* Static positioned section */
+    .static-section {
+      position: static; /* default */
+      background-color: #f9f9f9;
+      padding: 20px;
+      border: 1px solid #ddd;
+      margin-bottom: 20px;
+    }
+
+    /* Relative positioned box inside content */
+    .relative-box {
+      position: relative;
+      background-color: #eef;
+      padding: 15px;
+      border: 1px solid #99c;
+      top: 10px;
+      left: 10px;
+      margin-bottom: 20px;
+    }
+
+    /* A container with absolute positioned box */
+    .absolute-container {
+      position: relative; /* this makes it the positioned ancestor */
+      background-color: #fff5e6;
+      padding: 40px;
+      border: 1px solid #e6b800;
+      height: 200px; /* fixed height to see effect */
+      margin-bottom: 20px;
+    }
+    .absolute-box {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 150px;
+      height: 80px;
+      background-color: #ffdddd;
+      border: 1px solid #cc0000;
+      padding: 10px;
+    }
+
+    /* Footer */
+    footer {
+      position: relative; /* could be static, but using relative to show shift example */
+      background-color: #333;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    /* Responsive styles */
+    @media (max-width: 768px) {
+      /* tablet */
+      header {
+        height: 50px;
+        padding: 0 15px;
+      }
+      header nav ul li {
+        margin-left: 10px;
+      }
+      header nav ul li a {
+        font-size: 0.9rem;
+      }
+      .absolute-box {
+        width: 120px;
+        height: 60px;
+        padding: 8px;
+      }
+    }
+    @media (max-width: 480px) {
+      /* mobile */
+      header {
+        flex-direction: column;
+        height: auto;
+        padding: 10px;
+        align-items: flex-start;
+      }
+      header nav {
+        margin: 10px 0 0 0;
+      }
+      header nav ul {
+        flex-direction: column;
+      }
+      header nav ul li {
+        margin-left: 0;
+        margin-bottom: 10px;
+      }
+      .absolute-container {
+        padding: 20px;
+        height: auto;
+      }
+      .absolute-box {
+        position: static; /* change to static on small screen to avoid overlap / off screen */
+        width: 100%;
+        height: auto;
+        margin-top: 10px;
+        right: auto;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <h1>My Website</h1>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Services</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="container">
+    <!-- Static section -->
+    <section class="static-section">
+      <h2>Static Positioning Section</h2>
+      <p>This section uses <strong>position: static</strong>, which means it follows the normal flow of the document. You cannot use top/left etc. to shift it (they are ignored).</p>
+    </section>
+
+    <!-- Relative box -->
+    <section class="relative-box">
+      <h2>Relative Positioning</h2>
+      <p>This box is positioned relatively: it is shifted slightly from its normal place, using top and left, but the document flow around it remains based on its original spot.</p>
+    </section>
+
+    <!-- Absolute inside a relative container -->
+    <section class="absolute-container">
+      <h2>Absolute Positioning inside a Relative Container</h2>
+      <p>The container has <strong>position: relative</strong>, so the absolutely positioned box inside is positioned relative to the container’s edges.</p>
+      <div class="absolute-box">
+        Absolute box (top-right)
+      </div>
+    </section>
+
+    <!-- Some more content to allow scroll etc. -->
+    <section>
+      <h2>More Content</h2>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque vitae leo sit amet nisi commodo interdum. Suspendisse potenti. Sed volutpat justo ac felis porttitor venenatis. Proin id mi nec lorem aliquet vehicula. Integer porttitor nisl sed enim pulvinar, non scelerisque enim semper. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.</p>
+      <p>Ut ultricies felis sit amet ligula porta, vel scelerisque lorem ullamcorper. Aenean non lacus a lacus volutpat fringilla. Donec sodales quam sed magna tempus, at vestibulum ipsum molestie. Mauris egestas velit sit amet ligula convallis, sit amet accumsan ligula ultrices. Quisque nec dictum mauris.</p>
+    </section>
+
+  </div>
+
+  <footer>
+    <p>© 2025 My Website. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
